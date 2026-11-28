@@ -46,6 +46,9 @@ jobs:
       - name: Typecheck & build frontend
         run: npm run build
 
+      - name: Frontend tests
+        run: npm test
+
       - name: Rust tests
         working-directory: src-tauri
         run: cargo test --locked
