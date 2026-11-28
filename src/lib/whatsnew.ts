@@ -19,6 +19,19 @@ const SEEN_KEY = "ognom-whats-new-seen";
 
 export const SLIDES: WhatsNewSlide[] = [
   {
+    version: "2.2.0",
+    title: "One more hop",
+    tagline: "Reach the database behind the bastion.",
+    points: [
+      "SSH jump hosts (like ssh -J): reach an SSH server that is only reachable through another one, each hop with its own key file, password or ssh-agent",
+      "Through a jump host, 127.0.0.1:27017 reaches a mongod that only listens locally on the inner server; host keys of both servers are checked",
+      "Jump host secrets are stored encrypted, left out of safe exports and carried in encrypted ones",
+      "Windows: the app draws its own minimize, maximize and close buttons instead of a separate native title bar; Linux keeps its native one",
+      "Dropdowns in the connection form no longer close the dialog",
+      "A calmer rail: one signal per connection tile, and the section buttons sit at the bottom; Appearance and Settings live in the title bar",
+    ],
+  },
+  {
     version: "2.1.0",
     title: "Types, tunnels and a clearer picture",
     tagline: "From collection to code in a click.",
