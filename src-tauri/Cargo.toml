@@ -25,7 +25,11 @@ tauri-build = { version = "2", features = [] }
 tauri = { version = "2", features = [] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-mongodb = "3"
+mongodb = { version = "3", features = ["aws-auth"] }
+# MONGODB-AWS resolves credentials through aws-config, which the driver builds without default features -
+# so without this an AWS SSO profile (`aws sso login`) fails with "credentials provider was not properly
+# configured". Cargo merges this feature into the driver's aws-config.
+aws-config = { version = "1", default-features = false, features = ["sso"] }
 tokio = { version = "1", features = ["full"] }
 futures = "0.3"
 regex = "1"
